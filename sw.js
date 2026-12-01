@@ -1,9 +1,9 @@
 // 画面に必要なファイルを保存し、オフラインでも開けるようにする。
 // ファイルを変えたら VERSION を上げる。
-const VERSION = 'warikan-v17';
+const VERSION = 'warikan-v18';
 const FILES = [
   './', 'index.html', 'src/style.css', 'src/app.js', 'src/logic/settle.js', 'manifest.webmanifest',
-  'icons/favicon.png', 'icons/apple-touch-icon.png', 'icons/icon-192.png', 'icons/icon-512.png',
+  'icons/icon-512.png',
 ];
 
 self.addEventListener('install', (e) => {
