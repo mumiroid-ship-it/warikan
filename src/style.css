@@ -1,0 +1,65 @@
+:root {
+  --bg: #f4f6f7; --panel: #fff; --text: #1b2428; --sub: #5b6a70; --line: #d5dde0;
+  --accent: #1f6f5c; --accent-text: #fff; --error: #b42318; --plus: #1f6f5c; --minus: #b42318;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14191b; --panel: #1d2427; --text: #e8eef0; --sub: #9fb0b6; --line: #33403f;
+    --accent: #5fc4a8; --accent-text: #0c1a16; --error: #ff8a7d; --plus: #5fc4a8; --minus: #ff8a7d; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14191b; --panel: #1d2427; --text: #e8eef0; --sub: #9fb0b6; --line: #33403f;
+  --accent: #5fc4a8; --accent-text: #0c1a16; --error: #ff8a7d; --plus: #5fc4a8; --minus: #ff8a7d; color-scheme: dark;
+}
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+*, *::before, *::after { box-sizing: inherit; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif; }
+main { max-width: 36rem; margin: 0 auto; padding: 1rem; }
+h1 { font-size: 1.5rem; margin: .5rem 0 1rem; }
+h2 { font-size: 1.1rem; margin: 0 0 .75rem; }
+section { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 1rem; margin-bottom: 1rem; }
+label, fieldset { display: block; margin: 0 0 .9rem; font-size: .9rem; color: var(--sub); }
+fieldset { border: 1px solid var(--line); border-radius: 6px; padding: .5rem .75rem; }
+input, select, button { font: inherit; }
+input:not([type=checkbox]), select { display: block; width: 100%; margin-top: .25rem; padding: .6rem .7rem; font-size: 1rem; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; }
+input:focus-visible, select:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+button { padding: .6rem 1rem; min-height: 2.75rem; color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+button.primary { color: var(--accent-text); background: var(--accent); border-color: var(--accent); font-weight: 600; }
+button.danger { color: var(--error); }
+.list { list-style: none; margin: 0 0 .75rem; padding: 0; }
+.list li { display: flex; gap: .5rem; align-items: center; padding: .5rem 0; border-bottom: 1px solid var(--line); }
+.list li:last-child { border-bottom: 0; }
+.list .grow { flex: 1; min-width: 0; }
+.list input { margin: 0; }
+.sub { color: var(--sub); font-size: .85rem; }
+.row { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; }
+.check { display: flex; align-items: center; gap: .5rem; padding: .35rem 0; color: var(--text); font-size: 1rem; }
+.check input { width: 1.25rem; height: 1.25rem; margin: 0; }
+.error { color: var(--error); min-height: 1.4em; margin: 0 0 .5rem; font-size: .9rem; }
+table { width: 100%; border-collapse: collapse; margin: .75rem 0; font-size: .9rem; }
+th, td { text-align: right; padding: .4rem .25rem; border-bottom: 1px solid var(--line); }
+th:first-child, td:first-child { text-align: left; }
+th { color: var(--sub); font-weight: 500; }
+.plus { color: var(--plus); } .minus { color: var(--minus); }
+.transfer { padding: .5rem 0; border-bottom: 1px solid var(--line); }
+.amount { font-weight: 600; font-size: 1.1rem; }
+@media (prefers-reduced-motion: no-preference) { button { transition: background-color .15s; } }
+details > summary { display: flex; align-items: center; min-height: 2.75rem; font-size: 1.1rem; font-weight: 700; cursor: pointer; }
+details[open] > summary { margin-bottom: .5rem; }
+dialog { width: min(32rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); overflow: auto; padding: 1rem; color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
+dialog::backdrop { background: rgba(0, 0, 0, .55); }
+.shot { display: block; max-width: 100%; height: auto; margin: .75rem 0; border: 1px solid var(--line); border-radius: 6px; }
+.btn { display: inline-flex; align-items: center; min-height: 2.75rem; padding: .6rem 1rem; color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; text-decoration: none; }
+.btn.line { color: #0b1f12; background: #06c755; border-color: #06c755; font-weight: 600; }
+.btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.icon-btn { display: inline-flex; align-items: center; justify-content: center; min-width: 2.75rem; padding: .6rem; }
+.scroll { overflow-x: auto; }
+.scroll th, .scroll td { white-space: nowrap; padding-left: .5rem; }
+.top { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+/* 「メンバーを追加」と「決定」を同じ高さに並べる。「決定」は最初のポップアップの中だけ出す。 */
+.actions { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+#membersSlot #setupDone { display: none; }
+#result .row { margin-top: 1rem; }

@@ -1,0 +1,12 @@
+{
+  "name": "warikan",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "割り勘計算Webアプリ（依存ライブラリなし）",
+  "scripts": {
+    "start": "python3 -m http.server 8080",
+    "test": "node --test",
+    "build:preview": "node scripts/build-preview.mjs preview.html"
+  }
+}
